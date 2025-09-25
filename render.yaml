@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: healthconnect-backend
+    env: node
+    repo: https://github.com/Shalombay7/healthconnect
+    plan: free
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: MONGO_URI
+        value: mongodb+srv://shalombay:Dhal789123%24%23%40@cluster0.8nfyzqh.mongodb.net/shalombay?retryWrites=true&w=majority
+      - key: JWT_SECRET
+        value: your_jwt_secret
+      - key: 37d8c1de5857e822213b8e2eb75b62e889c02cf8ee4e3d3169d8b23f76c84d7c
+        value: production
