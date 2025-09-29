@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import io from 'socket.io-client';
 
-const socket = io('http://localhost:5000');
+const socket = io(process.env.REACT_APP_API_URL);
 
 function PrivateChat() {
   const { doctorId } = useParams();
@@ -18,7 +18,7 @@ function PrivateChat() {
   }, [doctorId]);
 
   const sendMessage = () => {
-    socket.emit('sendMessage', { roomId: doctorId, message, senderId: 'user_id' });
+    socket.emit('sendMessage', { roomId: doctorId, message, senderId: 'test_user' });
     setMessage('');
   };
 
